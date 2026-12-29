@@ -190,6 +190,29 @@ RustのMutexに似た排他制御方法を実現します。
 C++のstd::unique_lock等の同様にScoped Locking Patternを用いたlock/unlockを実現しています。
 そのため、std::condition_variable等の条件変数と組み合わせて使用することができます。
 
+# How to install
+インストールは、下記のように、Makefileのinstallコマンドを使用してください;
+```shell
+$ make install
+```
+実行すると、ヘッダファイル"object_mutex.hpp"は、/tmp/install-test/opt/xxx/include/にインストールされます。
+あるいは、
+```shell
+make INSTALL_BASEDIR=/ INSTALL_PREFIX="you/want/to/install" install
+```
+とすると、ヘッダファイル"object_mutex.hpp"は、/you/want/to/install/include/にインストールされます。
+
+また、このインストール手順は、CMakeのpackage情報もインストールします。
+インストール後は、CMakeLists.txtでfind_packageを使用することでobject_mutexを利用できます。
+```CMakeLists.txt
+find_package(object_mutex)
+
+add_executable(sample sample.cpp)
+target_link_libraries(sample object_mutex::object_mutex)
+```
+
+# Classes and Usages
+
 ## obj_mutex\<T, MTX_T\>
 `obj_mutex<T, MTX_T>`は、クラスTのインスタンスを排他制御するためのラッパークラスです。
 排他制御に使用するミューテックスは、`MTX_T`で指定します。
