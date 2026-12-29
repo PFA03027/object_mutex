@@ -9,6 +9,29 @@ As such, it can be used in combination with condition variables such as std::con
 Mutilicly controlled objects are referenced via the lock object.
 This means that the class instance can only be accessed while the lock object is valid, i.e. only while it is under mutual exclusion.
 
+# How to install
+Please use install command of Makefile like below;
+```shell
+$ make install
+```
+Then you could found header file "object_mutex.hpp" in /tmp/install-test/opt/xxx/include/
+or
+```shell
+make INSTALL_BASEDIR=/ INSTALL_PREFIX="you/want/to/install" install
+```
+Then you could found header file "object_mutex.hpp" in /you/want/to/install/include/
+
+This intall procedure also supports CMake package information install.
+So, after install, you could use find_package of cmake like below;
+```CMakeLists.txt
+find_package(object_mutex)
+
+add_executable(sample sample.cpp)
+target_link_libraries(sample object_mutex::object_mutex)
+```
+
+# Classes and Usages
+
 ## obj_mutex\<T, MTX_T\>
 `obj_mutex<T, MTX_T>` is a wrapper class for exclusive control of instances of class T.
 The mutex used for exclusive control is specified with `MTX_T`.
